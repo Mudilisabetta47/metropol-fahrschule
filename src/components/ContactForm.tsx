@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,18 +11,27 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, PartyPopper, Phone, Mail, ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import MathCaptcha from "@/components/MathCaptcha";
+import { useSearchParams } from "react-router-dom";
+import { trackEvent } from "@/lib/analytics";
 
 interface ContactFormProps {
   preselectedLocation?: string;
   compact?: boolean;
 }
 
-const licenseClasses = ["B (PKW)", "B197", "B196", "BE", "A (Motorrad)", "A1", "A2", "AM", "L"];
+const licenseClasses = ["B (PKW)", "B197", "B96", "B196", "BE", "A (Motorrad)", "A1", "A2", "AM", "C", "CE", "C1", "D", "DE", "L", "Umschreiber"];
 const locations = ["Bremen", "Garbsen", "Hannover"];
 
 const ContactForm = ({ preselectedLocation, compact }: ContactFormProps) => {
   const { t } = useTranslation();
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
+  const registrationStarted = useRef(false);
+  const queryLocation = searchParams.get("standort");
+  const queryClass = searchParams.get("klasse");
+  const initialLocation = locations.includes(queryLocation ?? "") ? queryLocation! : preselectedLocation || "";
+  const normalizedClass = queryClass === "B" ? "B (PKW)" : queryClass === "A" ? "A (Motorrad)" : queryClass;
+  const initialClass = licenseClasses.includes(normalizedClass ?? "") ? normalizedClass! : "";
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
@@ -32,12 +41,22 @@ const ContactForm = ({ preselectedLocation, compact }: ContactFormProps) => {
     name: "",
     phone: "",
     email: "",
-    location: preselectedLocation || "",
-    license_class: "",
+    location: initialLocation,
+    license_class: initialClass,
     message: "",
   });
 
+  useEffect(() => {
+    setForm((current) => ({ ...current, location: initialLocation, license_class: initialClass }));
+  }, [initialLocation, initialClass]);
+
   const handleChange = (field: string, value: string) => {
+    if (!registrationStarted.current) {
+      registrationStarted.current = true;
+      trackEvent("registration_started");
+    }
+    if (field === "location") trackEvent("location_selected", { location: value });
+    if (field === "license_class") trackEvent("license_selected", { license_class: value });
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -78,17 +97,10 @@ const ContactForm = ({ preselectedLocation, compact }: ContactFormProps) => {
       setSubmittedName(form.name.trim().split(" ")[0]);
       setSubmitted(true);
 
-      // Google Ads Conversion Tracking
-      // TODO: Replace AW-XXXXXXXXXX/AbCdEfGhIjKlMnOpQr with your Conversion ID/Label
-      if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
-        (window as any).gtag("event", "conversion", {
-          send_to: "AW-XXXXXXXXXX/AbCdEfGhIjKlMnOpQr",
-          value: 1.0,
-          currency: "EUR",
-        });
-      }
+      trackEvent("contact_form_submitted", { location: form.location, license_class: form.license_class || "not_selected" });
+      trackEvent("registration_completed", { location: form.location, license_class: form.license_class || "not_selected" });
 
-      setForm({ name: "", phone: "", email: "", location: preselectedLocation || "", license_class: "", message: "" });
+      setForm({ name: "", phone: "", email: "", location: initialLocation, license_class: initialClass, message: "" });
       setConsent(false);
       setTurnstileToken(null);
     } catch {

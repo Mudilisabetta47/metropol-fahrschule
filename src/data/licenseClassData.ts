@@ -46,7 +46,7 @@ export const licenseClasses: LicenseClassData[] = [
     ],
     advantages: [
       "Moderne Fahrzeuge (BMW, VW, Mercedes)",
-      "98% Erstbestehensquote",
+      "Individuelle Betreuung bis zur Prüfungsreife",
       "Flexible Fahrstunden – auch abends & samstags",
       "Erfahrene, geduldige Fahrlehrer",
       "Prüfungsstrecken-Training inklusive",

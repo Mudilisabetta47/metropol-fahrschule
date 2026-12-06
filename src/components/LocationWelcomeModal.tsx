@@ -77,7 +77,7 @@ const LocationWelcomeModal = ({ autoOpen = false }: { autoOpen?: boolean }) => {
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-md">
                 <MapPin className="h-7 w-7" />
               </div>
-              <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+              <span className="inline-block rounded-full bg-accent px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-accent-foreground">
                 Standort wählen
               </span>
               <h2 className="mt-3 text-2xl font-bold text-foreground font-display md:text-3xl">
@@ -101,7 +101,7 @@ const LocationWelcomeModal = ({ autoOpen = false }: { autoOpen?: boolean }) => {
                     <h3 className="text-lg font-bold text-foreground font-display">{loc.name}</h3>
                     <p className="mt-1 text-xs text-muted-foreground">{loc.address}</p>
                     <p className="text-xs text-muted-foreground">{loc.zip}</p>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent-foreground">
                       Standort öffnen
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>

@@ -1,9 +1,9 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CookieBanner from "@/components/CookieBanner";
@@ -13,12 +13,12 @@ import ScrollProgress from "@/components/premium/ScrollProgress";
 import CursorFollower from "@/components/premium/CursorFollower";
 import PageLoaderIntro from "@/components/premium/PageLoader";
 import FloatingActions from "@/components/premium/FloatingActions";
+import SEO from "@/components/SEO";
+import { initialiseAnalytics } from "@/lib/analytics";
 
 
-/* Eagerly load landing page for fast FCP */
-import Index from "./pages/Index";
-
-/* Lazy-load all other routes */
+/* Lazy-load routes so each page downloads only the code it needs */
+const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
 const LicenseClasses = lazy(() => import("./pages/LicenseClasses"));
 const LicenseClassDetail = lazy(() => import("./pages/LicenseClassDetail"));
@@ -43,17 +43,33 @@ const FahrschuleBremen = lazy(() => import("./pages/FahrschuleBremen"));
 const FahrschuleGarbsen = lazy(() => import("./pages/FahrschuleGarbsen"));
 const Messe = lazy(() => import("./pages/Messe"));
 const FahrschuleDistrict = lazy(() => import("./pages/FahrschuleDistrict"));
+const LicenseCosts = lazy(() => import("./pages/LicenseCosts"));
+const Guide = lazy(() => import("./pages/Guide"));
+const GuideArticle = lazy(() => import("./pages/GuideArticle"));
+const Theory = lazy(() => import("./pages/Theory"));
+const Registration = lazy(() => import("./pages/Registration"));
 import { districts } from "./data/districtData";
 
 const queryClient = new QueryClient();
 
 const PageLoader = () => (
-  <div className="flex min-h-[60vh] items-center justify-center">
+  <div className="flex min-h-screen items-center justify-center" role="status" aria-label="Seite wird geladen">
     <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
   </div>
 );
 
 const isMesseHost = typeof window !== "undefined" && (window.location.hostname.startsWith("messe.") || window.location.pathname.startsWith("/messe"));
+
+const Analytics = () => {
+  useEffect(() => initialiseAnalytics(), []);
+  return null;
+};
+
+const PrivateRouteSEO = () => {
+  const { pathname } = useLocation();
+  const isPrivate = pathname === "/login" || pathname.startsWith("/dashboard") || pathname.startsWith("/messe");
+  return isPrivate ? <SEO title="Interner Bereich | Fahrschule Metropol" description="Interner Bereich der Fahrschule Metropol." noIndex includeHreflang={false} /> : null;
+};
 
 const MesseApp = () => (
   <QueryClientProvider client={queryClient}>
@@ -72,6 +88,8 @@ const MainApp = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Analytics />
+        <PrivateRouteSEO />
         <PageLoaderIntro />
         <ScrollProgress />
         <CursorFollower />
@@ -85,6 +103,19 @@ const MainApp = () => (
               <Route path="/fuehrerscheinklassen" element={<LicenseClasses />} />
               <Route path="/fuehrerschein/:slug" element={<LicenseClassDetail />} />
               <Route path="/preise" element={<Prices />} />
+              <Route path="/preise/:locationSlug" element={<Prices />} />
+              <Route path="/fuehrerschein-kosten" element={<LicenseCosts />} />
+              <Route path="/fahrschule-wechseln" element={<GuideArticle slugOverride="fahrschule-wechseln" canonicalPath="/fahrschule-wechseln" showContact />} />
+              <Route path="/fuehrerschein-umschreiben" element={<GuideArticle slugOverride="auslaendischen-fuehrerschein-umschreiben" canonicalPath="/fuehrerschein-umschreiben" showContact />} />
+              <Route path="/ratgeber" element={<Guide />} />
+              <Route path="/ratgeber/:slug" element={<GuideArticle />} />
+              <Route path="/theorieunterricht" element={<Theory />} />
+              <Route path="/anmeldung" element={<Registration />} />
+              <Route path="/fuehrerschein/b197" element={<Navigate to="/fuehrerschein/klasse-b197" replace />} />
+              <Route path="/fuehrerschein/bf17" element={<Navigate to="/fuehrerschein/klasse-b" replace />} />
+              <Route path="/fahrschule/hannover" element={<Navigate to="/fahrschule-hannover" replace />} />
+              <Route path="/fahrschule/garbsen" element={<Navigate to="/fahrschule-garbsen" replace />} />
+              <Route path="/fahrschule/bremen" element={<Navigate to="/fahrschule-bremen" replace />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/kontakt" element={<Contact />} />
               <Route path="/standorte" element={<Locations />} />

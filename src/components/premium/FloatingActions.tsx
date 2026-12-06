@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { MessageCircle, CalendarCheck, X, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Sticky floating action stack (bottom-right): WhatsApp + Termin/Kontakt + Call.
@@ -34,6 +35,7 @@ const FloatingActions = () => {
                 <motion.a
                   key="wa"
                   href="https://wa.me/491784142020"
+                  onClick={() => trackEvent("whatsapp_click")}
                   target="_blank"
                   rel="noopener noreferrer"
                   initial={{ opacity: 0, y: 20, scale: 0.8 }}
@@ -65,6 +67,7 @@ const FloatingActions = () => {
                 <motion.a
                   key="tel"
                   href="tel:+495116425066"
+                  onClick={() => trackEvent("phone_click")}
                   initial={{ opacity: 0, y: 20, scale: 0.8 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 20, scale: 0.8 }}

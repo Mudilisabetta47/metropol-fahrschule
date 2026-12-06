@@ -12,7 +12,7 @@ import {
 } from "@/components/LocationWelcomeModal";
 
 const Navbar = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -36,11 +36,20 @@ const Navbar = () => {
     { label: t("nav.seminar"), path: "/aufbauseminar" },
   ];
 
+  const extraLabels: Record<string, { costs: string; guide: string }> = {
+    de: { costs: "Kosten", guide: "Ratgeber" },
+    en: { costs: "Costs", guide: "Guide" },
+    tr: { costs: "Maliyet", guide: "Rehber" },
+    ar: { costs: "التكاليف", guide: "الدليل" },
+  };
+  const extra = extraLabels[i18n.language] ?? extraLabels.de;
   const navLinks = [
     { label: t("nav.home"), num: "01", path: "/" },
     { label: t("nav.license"), num: "02", path: "/fuehrerscheinklassen", hasDropdown: true },
     { label: t("nav.classes"), num: "03", path: "/preise" },
-    { label: t("nav.contact"), num: "04", path: "/kontakt" },
+    { label: extra.costs, num: "04", path: "/fuehrerschein-kosten" },
+    { label: extra.guide, num: "05", path: "/ratgeber" },
+    { label: t("nav.contact"), num: "06", path: "/kontakt" },
   ];
 
   useEffect(() => {
@@ -208,7 +217,7 @@ const Navbar = () => {
               <span className="xl:hidden">{preferredLocation ?? "Standort"}</span>
             </button>
             <Button asChild className="group rounded-full pl-1.5 pr-6 py-2 h-12 gap-3 gradient-primary text-primary-foreground font-bold text-[15px] shadow-cta hover:shadow-glow transition-all duration-300 border-0">
-              <Link to="/kontakt">
+              <Link to="/anmeldung">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-foreground/20 transition-all duration-300 group-hover:bg-primary-foreground/30">
                   <ArrowRight className="h-4 w-4" />
                 </span>
@@ -303,7 +312,7 @@ const Navbar = () => {
                 ))}
                 <div className="mt-4">
                   <Button className="w-full rounded-xl gradient-primary text-primary-foreground font-bold border-0 shadow-cta" asChild>
-                    <Link to="/kontakt">
+                    <Link to="/anmeldung">
                       <ArrowRight className="h-4 w-4 mr-2" /> {t("nav.cta")}
                     </Link>
                   </Button>
@@ -325,7 +334,7 @@ const Navbar = () => {
             className="fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-xl border-t border-border p-3 shadow-card lg:hidden"
           >
             <Button className="w-full rounded-xl gradient-primary text-primary-foreground font-bold border-0 shadow-cta" asChild>
-              <Link to="/kontakt">{t("nav.cta")} <ArrowRight className="h-4 w-4 ml-2" /></Link>
+              <Link to="/anmeldung">{t("nav.cta")} <ArrowRight className="h-4 w-4 ml-2" /></Link>
             </Button>
           </motion.div>
         )}

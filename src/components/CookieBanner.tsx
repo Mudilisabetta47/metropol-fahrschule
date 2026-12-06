@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Cookie, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { ANALYTICS_CONSENT_EVENT } from "@/lib/analytics";
 
 const CookieBanner = () => {
   const { t } = useTranslation();
@@ -25,6 +26,7 @@ const CookieBanner = () => {
 
   const accept = (type: "all" | "essential") => {
     localStorage.setItem("cookie-consent", type);
+    window.dispatchEvent(new CustomEvent(ANALYTICS_CONSENT_EVENT, { detail: type }));
     setExpanded(false);
   };
 

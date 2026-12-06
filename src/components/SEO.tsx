@@ -8,9 +8,11 @@ interface SEOProps {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   ogImage?: string;
   keywords?: string;
+  noIndex?: boolean;
+  includeHreflang?: boolean;
 }
 
-const SEO = ({ title, description, canonical, jsonLd, ogImage, keywords }: SEOProps) => {
+const SEO = ({ title, description, canonical, jsonLd, ogImage, keywords, noIndex = false, includeHreflang = true }: SEOProps) => {
   const { i18n } = useTranslation();
   useEffect(() => {
     document.title = title;
@@ -34,14 +36,22 @@ const SEO = ({ title, description, canonical, jsonLd, ogImage, keywords }: SEOPr
     };
 
     setMeta("description", description);
+    setMeta("robots", noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
     if (keywords) setMeta("keywords", keywords);
     setMeta("og:title", title, "property");
     setMeta("og:description", description, "property");
     setMeta("og:type", "website", "property");
     setMeta("og:site_name", "Fahrschule Metropol", "property");
     setMeta("og:locale", localeMap[currentLanguage], "property");
-    if (ogImage) setMeta("og:image", ogImage, "property");
-    if (canonical) setMeta("og:url", canonical, "property");
+    if (ogImage) {
+      setMeta("og:image", ogImage, "property");
+      setMeta("twitter:image", ogImage);
+    }
+
+    const localizedCanonical = canonical
+      ? includeHreflang && currentLanguage !== "de" ? `${canonical.split("?")[0]}?lang=${currentLanguage}` : canonical
+      : undefined;
+    if (localizedCanonical) setMeta("og:url", localizedCanonical, "property");
 
     // Twitter
     setMeta("twitter:card", "summary_large_image");
@@ -50,20 +60,22 @@ const SEO = ({ title, description, canonical, jsonLd, ogImage, keywords }: SEOPr
 
     // Canonical
     let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    if (canonical) {
+    if (localizedCanonical) {
       if (!link) {
         link = document.createElement("link");
         link.setAttribute("rel", "canonical");
         document.head.appendChild(link);
       }
-      link.setAttribute("href", canonical);
+      link.setAttribute("href", localizedCanonical);
+    } else {
+      link?.remove();
     }
 
     // hreflang tags
     const existingHreflangs = document.querySelectorAll('link[hreflang]');
     existingHreflangs.forEach(el => el.remove());
 
-    if (canonical) {
+    if (canonical && includeHreflang) {
       const baseUrl = canonical.split('?')[0]; // Remove existing params
       const hreflangs = [
         { lang: 'de', url: baseUrl },
@@ -103,7 +115,7 @@ const SEO = ({ title, description, canonical, jsonLd, ogImage, keywords }: SEOPr
       const hreflangs = document.querySelectorAll('link[hreflang]');
       hreflangs.forEach((s) => s.remove());
     };
-  }, [title, description, canonical, jsonLd, ogImage, keywords, i18n.language]);
+  }, [title, description, canonical, jsonLd, ogImage, keywords, noIndex, includeHreflang, i18n.language]);
 
   return null;
 };

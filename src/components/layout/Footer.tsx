@@ -4,6 +4,12 @@ import { useTranslation } from "react-i18next";
 import logoImage from "@/assets/logo.avif";
 
 const seoLinks = [
+  { label: "Führerschein Kosten berechnen", path: "/fuehrerschein-kosten" },
+  { label: "Fahrschule wechseln", path: "/fahrschule-wechseln" },
+  { label: "Führerschein umschreiben", path: "/fuehrerschein-umschreiben" },
+  { label: "Theorieunterricht", path: "/theorieunterricht" },
+  { label: "Führerschein Ratgeber", path: "/ratgeber" },
+  { label: "Online anmelden", path: "/anmeldung" },
   { label: "Fahrschule Hannover", path: "/fahrschule-hannover" },
   { label: "Fahrschule Bremen", path: "/fahrschule-bremen" },
   { label: "Fahrschule Garbsen", path: "/fahrschule-garbsen" },
@@ -35,12 +41,12 @@ const Footer = () => {
       {/* CTA Bar */}
       <div className="gradient-dark">
         <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row">
-          <p className="text-lg font-bold text-primary-foreground font-display">
+          <p className="text-lg font-bold text-background font-display">
             {t("footer.ready")}
           </p>
           <Link
-            to="/kontakt"
-            className="group flex items-center gap-2 gradient-primary rounded-xl px-6 py-3 text-sm font-bold text-primary-foreground shadow-cta transition-all hover:shadow-glow"
+            to="/anmeldung"
+            className="group flex items-center gap-2 gradient-primary rounded-xl px-6 py-3 text-sm font-bold text-background shadow-cta transition-all hover:shadow-glow"
           >
             {t("footer.signUp")}
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -48,30 +54,30 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="bg-primary text-primary-foreground">
+      <div className="bg-foreground text-background">
         <div className="container mx-auto px-4 py-16">
           <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
             <div>
               <div className="mb-5">
                 <img src={logoImage} alt="Fahrschule Metropol Logo" className="h-24 w-auto brightness-0 invert" />
               </div>
-              <p className="text-xs text-primary-foreground/50 mb-1">Inh. Vedat Özel</p>
-              <p className="text-sm text-primary-foreground/70 leading-relaxed">{t("footer.description")}</p>
-              <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
+              <p className="text-xs text-background/65 mb-1">Inh. Vedat Özel</p>
+              <p className="text-sm text-background/70 leading-relaxed">{t("footer.description")}</p>
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-background/10 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
                 <span className="text-yellow-300">★★★★★</span>
                 <span>4.8</span>
-                <span className="text-primary-foreground/50">(127)</span>
+                <span className="text-background/65">(127)</span>
               </div>
               <div className="mt-5 flex gap-3">
                 {[
                   { icon: Instagram, href: "https://www.instagram.com/fahrschulemetropol/?hl=de", label: "Instagram" },
                   { icon: Facebook, href: "https://www.facebook.com/p/Fahrschule-Metropol-100037905975615/?locale=de_DE", label: "Facebook" },
                 ].map((social) => (
-                  <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground/70 transition-colors hover:bg-primary-foreground/20 hover:text-primary-foreground">
+                  <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 text-background/70 transition-colors hover:bg-background/20 hover:text-background">
                     <social.icon className="h-5 w-5" />
                   </a>
                 ))}
-                <a href="https://www.tiktok.com/@fahrschulemetropol" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground/70 transition-colors hover:bg-primary-foreground/20 hover:text-primary-foreground">
+                <a href="https://www.tiktok.com/@fahrschulemetropol" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 text-background/70 transition-colors hover:bg-background/20 hover:text-background">
                   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.39a8.16 8.16 0 004.76 1.51v-3.4a4.85 4.85 0 01-1-.81z" />
                   </svg>
@@ -80,7 +86,7 @@ const Footer = () => {
             </div>
 
             <div>
-              <h4 className="mb-5 text-base font-bold font-display">{t("footer.ourClasses")}</h4>
+              <h2 className="mb-5 text-base font-bold font-display">{t("footer.ourClasses")}</h2>
               <ul className="space-y-2.5 text-sm">
                 {[
                   { label: "PKW – Klasse B / B197", path: "/fuehrerschein/klasse-b" },
@@ -92,14 +98,14 @@ const Footer = () => {
                   { label: t("footer.allClasses"), path: "/fuehrerscheinklassen" },
                 ].map((l) => (
                   <li key={l.path}>
-                    <Link to={l.path} className="text-primary-foreground/70 hover:text-primary-foreground transition-colors duration-200">{l.label}</Link>
+                    <Link to={l.path} className="text-background/70 hover:text-background transition-colors duration-200">{l.label}</Link>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h4 className="mb-5 text-base font-bold font-display">{t("footer.locations")}</h4>
+              <h2 className="mb-5 text-base font-bold font-display">{t("footer.locations")}</h2>
               <ul className="space-y-4 text-sm">
                 {[
                   { name: "Hannover", addr: "Engelbosteler Damm 1, 30167 Hannover", path: "/standorte/hannover" },
@@ -107,9 +113,9 @@ const Footer = () => {
                   { name: "Bremen", addr: "Bahnhofsplatz 41, 28195 Bremen", path: "/standorte/bremen" },
                 ].map((s) => (
                   <li key={s.name}>
-                    <Link to={s.path} className="group block text-primary-foreground/70 hover:text-primary-foreground transition-colors">
-                      <span className="font-semibold text-primary-foreground">{s.name}</span><br />
-                      <span className="text-xs text-primary-foreground/50">{s.addr}</span>
+                    <Link to={s.path} className="group block text-background/70 hover:text-background transition-colors">
+                      <span className="font-semibold text-background">{s.name}</span><br />
+                      <span className="text-xs text-background/65">{s.addr}</span>
                     </Link>
                   </li>
                 ))}
@@ -117,26 +123,26 @@ const Footer = () => {
             </div>
 
             <div>
-              <h4 className="mb-5 text-base font-bold font-display">{t("footer.contactTitle")}</h4>
+              <h2 className="mb-5 text-base font-bold font-display">{t("footer.contactTitle")}</h2>
               <ul className="space-y-4 text-sm">
                 <li className="flex items-center gap-3">
-                  <Phone className="h-4 w-4 text-primary-foreground/50" />
+                  <Phone className="h-4 w-4 text-background/65" />
                   <div>
-                    <span className="block text-xs text-primary-foreground/50">{t("footer.phone")}</span>
+                    <span className="block text-xs text-background/65">{t("footer.phone")}</span>
                     <a href="tel:+495116425066" className="font-medium hover:underline">0511 – 642 50 66</a>
                   </div>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-primary-foreground/50" />
+                  <Mail className="h-4 w-4 text-background/65" />
                   <div>
-                    <span className="block text-xs text-primary-foreground/50">{t("footer.email")}</span>
+                    <span className="block text-xs text-background/65">{t("footer.email")}</span>
                     <a href="mailto:info@fahrschule-metropol.de" className="font-medium hover:underline">info@fahrschule-metropol.de</a>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 text-primary-foreground/50" />
+                  <Clock className="mt-0.5 h-4 w-4 text-background/65" />
                   <div>
-                    <span className="block text-xs text-primary-foreground/50">{t("footer.hours")}</span>
+                    <span className="block text-xs text-background/65">{t("footer.hours")}</span>
                     <span className="font-medium">{t("footer.hoursMoFr")}</span><br />
                     <span className="font-medium">{t("footer.hoursAfternoon")}</span>
                   </div>
@@ -146,25 +152,25 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-primary-foreground/10">
+        <div className="border-t border-background/10">
           <div className="container mx-auto px-4 py-8">
-            <h4 className="mb-4 text-xs font-bold uppercase tracking-widest text-primary-foreground/50">{t("footer.trainingsLocations")}</h4>
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-widest text-background/65">{t("footer.trainingsLocations")}</h2>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
               {seoLinks.map((link) => (
-                <Link key={link.label} to={link.path} className="text-primary-foreground/60 hover:text-primary-foreground transition-colors">{link.label}</Link>
+                <Link key={link.label} to={link.path} className="text-background/70 hover:text-background transition-colors">{link.label}</Link>
               ))}
             </div>
-            <p className="mt-6 max-w-4xl text-xs text-primary-foreground/40 leading-relaxed">{t("footer.seoText")}</p>
+            <p className="mt-6 max-w-4xl text-xs text-background/65 leading-relaxed">{t("footer.seoText")}</p>
           </div>
         </div>
 
-        <div className="border-t border-primary-foreground/10">
-          <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-primary-foreground/40 sm:flex-row">
+        <div className="border-t border-background/10">
+          <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-background/65 sm:flex-row">
             <p>© {new Date().getFullYear()} Fahrschule Metropol. {t("footer.allRights")}</p>
             <div className="flex flex-wrap gap-6">
-              <Link to="/impressum" className="hover:text-primary-foreground transition-colors">{t("footer.imprint")}</Link>
-              <Link to="/datenschutz" className="hover:text-primary-foreground transition-colors">{t("footer.privacy")}</Link>
-              <Link to="/login" className="hover:text-primary-foreground transition-colors">{t("footer.staffLogin")}</Link>
+              <Link to="/impressum" className="hover:text-background transition-colors">{t("footer.imprint")}</Link>
+              <Link to="/datenschutz" className="hover:text-background transition-colors">{t("footer.privacy")}</Link>
+              <Link to="/login" className="hover:text-background transition-colors">{t("footer.staffLogin")}</Link>
             </div>
           </div>
         </div>

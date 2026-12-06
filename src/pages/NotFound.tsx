@@ -52,7 +52,7 @@ const NotFound = () => {
 
   return (
     <>
-      <SEO title="404 – Seite nicht gefunden | Fahrschule Metropol" description="Diese Seite existiert leider nicht." />
+      <SEO title="404 – Seite nicht gefunden | Fahrschule Metropol" description="Diese Seite existiert leider nicht." noIndex includeHreflang={false} />
 
       <motion.div
         ref={containerRef}

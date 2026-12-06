@@ -1,13 +1,16 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import InternalLinks from "@/components/InternalLinks";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { MapPin, ChevronRight, ChevronDown, Car, Bike, Truck, Bus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import SEO from "@/components/SEO";
 import { priceData } from "@/data/priceData";
 import heroImage from "@/assets/hero-driving.jpg";
+import NotFound from "@/pages/NotFound";
+import { trackEvent } from "@/lib/analytics";
+import { useEffect } from "react";
 
 type CatKey = "PKW" | "Motorrad" | "LKW" | "Bus" | "Spezial";
 
@@ -194,23 +197,48 @@ const breadcrumbSchema = {
 
 const Prices = () => {
   const { t } = useTranslation();
-  const [activeLoc, setActiveLoc] = useState(priceData[0].slug);
+  const { locationSlug } = useParams<{ locationSlug: string }>();
+  const navigate = useNavigate();
+  const [localLocation, setLocalLocation] = useState(priceData[0].slug);
   const [activeFilter, setActiveFilter] = useState<(typeof filters)[number]>("Alle");
+  const validLocation = priceData.find((location) => location.slug === locationSlug);
+  const activeLoc = validLocation?.slug ?? localLocation;
+  const currentLoc = validLocation ?? priceData.find((l) => l.slug === activeLoc) ?? priceData[0];
+  const canonical = `https://fahrschule-metropol.de/preise${validLocation ? `/${validLocation.slug}` : ""}`;
 
-  const currentLoc = priceData.find((l) => l.slug === activeLoc) ?? priceData[0];
+  useEffect(() => {
+    trackEvent("price_viewed", { location: currentLoc.location });
+  }, [currentLoc.location]);
+
+  const changeLocation = (slug: string) => {
+    setLocalLocation(slug);
+    setActiveFilter("Alle");
+    navigate(`/preise/${slug}`);
+  };
 
   const visibleClasses = useMemo(() => {
     if (activeFilter === "Alle") return currentLoc.classes;
     return currentLoc.classes.filter((c) => categoryMap[c.klasse]?.group === activeFilter);
   }, [currentLoc, activeFilter]);
 
+  if (locationSlug && !validLocation) return <NotFound />;
+
   return (
     <div className="min-h-screen">
       <SEO
-        title={t("prices.seoTitle")}
-        description={t("prices.seoDesc")}
-        canonical="https://fahrschule-metropol.de/preise"
-        jsonLd={[breadcrumbSchema]}
+        title={validLocation ? `Fahrschule Preise ${currentLoc.location} 2026 | Fahrschule Metropol` : t("prices.seoTitle")}
+        description={validLocation ? `Aktuelle Fahrschulpreise in ${currentLoc.location}: Grundbetrag, Fahrstunden, Sonderfahrten und Prüfungsgebühren transparent vergleichen.` : t("prices.seoDesc")}
+        canonical={canonical}
+        includeHreflang={!validLocation}
+        jsonLd={[validLocation ? {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Startseite", item: "https://fahrschule-metropol.de/" },
+            { "@type": "ListItem", position: 2, name: "Preise", item: "https://fahrschule-metropol.de/preise" },
+            { "@type": "ListItem", position: 3, name: currentLoc.location, item: canonical },
+          ],
+        } : breadcrumbSchema]}
         keywords="Fahrschule Preise, Führerschein Kosten, Fahrschule Metropol Preise, Klasse B Kosten, Motorradführerschein Kosten, LKW Führerschein Preise, Führerschein Preise Hannover, Führerschein Preise Bremen, Führerschein Preise Garbsen, Führerschein Kosten 2026"
       />
 
@@ -237,6 +265,7 @@ const Prices = () => {
             <p className="mt-6 max-w-lg text-base text-background/70 md:text-lg">
               Keine versteckten Kosten, keine Überraschungen. Wähle deinen Standort und deine Führerscheinklasse.
             </p>
+            <Button variant="cta" className="mt-7" asChild><Link to="/fuehrerschein-kosten">Persönliche Kosten berechnen <ChevronRight className="ml-2 h-4 w-4" /></Link></Button>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -270,7 +299,7 @@ const Prices = () => {
               return (
                 <button
                   key={loc.slug}
-                  onClick={() => setActiveLoc(loc.slug)}
+                  onClick={() => changeLocation(loc.slug)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-all ${
                     active
                       ? "bg-foreground text-background shadow-sm"
