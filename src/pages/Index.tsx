@@ -30,6 +30,7 @@ import locationHannover from "@/assets/location-hannover.jpg";
 import locationGarbsen from "@/assets/location-garbsen.jpg";
 import locationBremen from "@/assets/location-bremen.jpg";
 import heroDriving from "@/assets/hero-driving.jpg";
+import golf8Rline from "@/assets/golf8-rline.jpg.asset.json";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { useCountUp } from "@/hooks/useCountUp";
@@ -109,6 +110,7 @@ const Index = () => {
     "class-lkw": classLkw, "class-bus": classBus,
     "location-hannover": locationHannover, "location-garbsen": locationGarbsen,
     "location-bremen": locationBremen, "hero-index": heroDriving,
+    "golf8-rline": golf8Rline.url,
   });
 
   const features = [
@@ -419,7 +421,7 @@ const Index = () => {
           {
             model: "Golf 8 R line",
             tag: "Klasse B",
-            image: img("class-pkw"),
+            image: img("golf8-rline"),
             specs: [
               { icon: Settings2, label: "Manuell" },
               { icon: Gauge, label: "Lane Assist" },
