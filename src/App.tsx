@@ -13,6 +13,7 @@ import ScrollProgress from "@/components/premium/ScrollProgress";
 import CursorFollower from "@/components/premium/CursorFollower";
 import PageLoaderIntro from "@/components/premium/PageLoader";
 import FloatingActions from "@/components/premium/FloatingActions";
+import ChristmasEffects from "@/components/seasonal/ChristmasEffects";
 import SEO from "@/components/SEO";
 import { initialiseAnalytics } from "@/lib/analytics";
 
@@ -94,6 +95,7 @@ const MainApp = () => (
         <ScrollProgress />
         <CursorFollower />
         <Navbar />
+        <ChristmasEffects />
 
         <main className="bg-driving-pattern">
           <Suspense fallback={<PageLoader />}>
